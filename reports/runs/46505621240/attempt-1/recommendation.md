@@ -1,6 +1,6 @@
 # Meren deck retest evidence
 
-**Deck decision deferred pending the hosted A/A check.** The initial analysis favored retaining Rise from the Grave in the reference list. The extra Swamp lowered the median first cast and won one extra game in each cohort. On the fresh seeds, Meren's first target came later at the median and the logs confirmed fewer battlefield returns. The repeatability check runs the original list twice on seeds 52–61 to measure how often these results differ between identical inputs.
+**Deck decision open.** The initial analysis favored retaining Rise from the Grave in the reference list. The extra Swamp lowered the median first cast and won one extra game in each cohort. On the fresh seeds, Meren's first target came later at the median and the logs confirmed fewer battlefield returns. The hosted A/A check below found a one-win swing between batches of the same list.
 
 ## Fresh retest · seeds 52–61
 
@@ -35,6 +35,18 @@ B cast earlier in three pairs, later in three, and tied in four. It won seeds 52
 The earlier cohort gave B a faster first target and two additional confirmed returns. The fresh cohort reversed both of those results. Across the two cohorts A won 7 of 20 games and B won 9 of 20. The recursion rows for seeds 42–51 were calculated from the original Forge logs using the same parser as the fresh runs. [Earlier A/B dashboard](../../45465940103/attempt-1/summary.md)
 
 The samples cover one seat and one set of AI opponents. Games of different lengths provide different opportunities for recursion. A confirmed return requires evidence about the same card instance, and unknown destinations leave the full return count uncertain. Use these results to guide a human deck choice. If testing the swap again, use fresh matched seeds and check whether faster casts come with earlier first targets and comparable confirmed returns before adopting it.
+
+## Hosted A/A repeatability
+
+Two independent Ubuntu jobs ran the original list in seat 3 on seeds 52–61 with the same opponents, deck hashes, settings, and source revision `2134a29`. Both batches completed all ten games. Meren won **3 of 10** in batch A and **2 of 10** in batch B. Seed 54 switched from Meren to Red Aggro. Seed 59 switched from Azorius Control to Green Ramp. [Hosted A/A run](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46507357879) · [A/A report](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46507357879/artifacts/15422625949)
+
+| Observation | Exact agreement |
+| --- | ---: |
+| Pod winner | 8 / 10 |
+| Commander cast occurrence, first cast turn, early land plays, and first Meren target turn | 10 / 10 each |
+| Combat damage taken and confirmed battlefield returns | 8 / 10 each |
+
+The A/A win-count difference was the same size as the extra Swamp's one-win lead in each A/B cohort. Treat the win count as one input to the deck decision alongside the timing and recursion evidence. The audit matched all 20 outcomes across raw Forge logs, CSV, and JSON, and reproduced the published A/A report from the two batch artifacts. [Batch A](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46507357879/artifacts/15421582580) · [Batch B](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46507357879/artifacts/15422900768)
 
 ## Evidence
 
