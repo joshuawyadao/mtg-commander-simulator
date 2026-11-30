@@ -11,6 +11,7 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 - [Phase 3 telemetry verification](docs/Phase-3-Verification.md)
 - [Phase 4 Meren comparison verification](docs/Phase-4-Verification.md)
 - [Phase 5 Meren strategy review](docs/Phase-5-Meren-Review.md)
+- [Phase 6 Meren retest and recommendation](reports/runs/46505621240/attempt-1/recommendation.md)
 - [Simulation run reports](reports/runs/README.md)
 
 ## Run a hosted Commander batch

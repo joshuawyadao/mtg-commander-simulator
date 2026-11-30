@@ -9,12 +9,13 @@ Expose a starting seed in manual Commander batches and use it to retest the Mere
 
 ## Action items
 
-- [ ] Add and document the hosted starting-seed input with the existing default and seed range.
-- [ ] Test the batch runner's seed boundaries and forwarded starting seed. Validate the workflow before hosted trials.
-- [ ] Verify both Meren presets on seeds 52–61 against their raw outcomes, deck hashes, and common settings.
-- [ ] Generate the comparison on GitHub Actions and confirm the archived Markdown matches its artifact.
-- [ ] Archive a recommendation with the swap, matching samples, gameplay and recursion evidence, tradeoffs, and a human decision point.
-- [ ] Open the feature PR and finish required CI and review.
+- [x] Add and document the hosted starting-seed input with the existing default and seed range.
+- [x] Test the batch runner's seed boundaries and forwarded starting seed. Validate the workflow before hosted trials.
+- [x] Verify both Meren presets on seeds 52–61 against their raw outcomes, deck hashes, and common settings.
+- [x] Generate the comparison on GitHub Actions and confirm the archived Markdown matches its artifact.
+- [x] Archive a recommendation with the swap, matching samples, gameplay and recursion evidence, tradeoffs, and a human decision point. [Phase 6 evidence](../reports/runs/46505621240/attempt-1/recommendation.md)
+
+GitHub tracks the feature PR's required CI and review.
 
 ## Open questions
 
