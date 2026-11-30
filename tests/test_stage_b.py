@@ -51,6 +51,7 @@ class BatchTests(unittest.TestCase):
                 self.assertEqual(actual_output, output)
                 self.assertEqual(parsed.lineup, lineup)
                 self.assertEqual(parsed.goal_seat, goal_seat)
+                self.assertEqual(parsed.seed, 42)
                 self.assertEqual(tuple(map(str, parsed.decks)), (
                     "decks/stage-a/ramp.dck", "decks/stage-a/aggro.dck", candidate, "decks/stage-a/control.dck",
                 ))
@@ -245,6 +246,23 @@ class BatchTests(unittest.TestCase):
                 stage_b.main([*self.args, *flags])
             self.assertEqual(error.exception.code, 2)
             self.assertFalse(self.output.exists())
+
+    def test_seed_schedule_accepts_explicit_start_and_signed_64_bit_boundary(self):
+        self.assertEqual(stage_b.validate_seed_schedule("42", 10), 42)
+        self.assertEqual(stage_b.validate_seed_schedule("52", 10), 52)
+        self.assertEqual(stage_b.validate_seed_schedule(str(stage_b.MAX_SEED - 9), 10), stage_b.MAX_SEED - 9)
+        with patch("scripts.stage_b.run_batch", return_value=0) as run:
+            self.assertEqual(stage_b.main([*self.args, "--seed", "52"]), 0)
+            self.assertEqual(run.call_args.args[0].seed, 52)
+
+    def test_seed_schedule_rejects_invalid_text_and_last_seed_overflow(self):
+        for starting_seed, games in (
+            ("", 10), ("-1", 10), ("+52", 10), ("52.0", 10),
+            (str(stage_b.MAX_SEED - 8), 10), (str(stage_b.MAX_SEED + 1), 1),
+        ):
+            with self.subTest(starting_seed=starting_seed, games=games):
+                with self.assertRaisesRegex(ValueError, "nonnegative signed 64-bit"):
+                    stage_b.validate_seed_schedule(starting_seed, games)
 
     def test_refuses_to_overwrite_existing_run(self):
         self.output.mkdir()

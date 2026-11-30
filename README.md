@@ -15,12 +15,12 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 
 ## Run a hosted Commander batch
 
-1. Open **Actions → Commander batch simulation → Run workflow** in GitHub. Select **main**, choose a lineup, and enter a whole number from **1 to 10**. The defaults are `baseline` and 10 games. For **Goal deck seat**, choose `auto` or select a seat from **1 to 4**.
+1. Open **Actions → Commander batch simulation → Run workflow** in GitHub. Select **main**, choose a lineup, and enter a whole number from **1 to 10**. The defaults are `baseline` and 10 games. For **Goal deck seat**, choose `auto` or select a seat from **1 to 4**. Enter a nonnegative whole number for the starting seed or leave it at **42**. Each game increments the seed by one. The last seed must fit in a signed 64-bit integer (up to `9223372036854775807`).
 2. Open the run and download its `commander-batch-<run-id>-attempt-<attempt>` artifact. Start with `batch/summary.md`. The artifact also contains the CSV, JSON, and raw logs.
 3. Follow **Open the archive pull request** in the Actions run summary. Open the PR, review the report, and wait for **CI Verify** before merging. The merged copy lives at `reports/runs/<run-id>/attempt-<attempt>/summary.md` on `main`.
 4. Use **Re-run all jobs** to repeat a batch. Download any artifact you want to keep before rerunning. The rerun uploads a new artifact and prepares its own summary branch.
 
-The lineups use Green Ramp, Red Aggro, and Azorius Control in seats one, two, and four. Games start with seed 42.
+The lineups use Green Ramp, Red Aggro, and Azorius Control in seats one, two, and four.
 
 | Lineup | Seat three |
 | --- | --- |
@@ -39,7 +39,7 @@ For a failure, check the artifact's `run.txt` for rejected inputs, `forge-setup.
 
 ## Compare two deck versions
 
-For the Meren comparison, use `graveyard-recursion` as A and `meren-extra-swamp` as B. B replaces **Rise from the Grave** with **one Swamp**. Dispatch the two batches from the same revision with the same game count and goal seat. A ten-game batch uses seeds 42–51.
+For the Meren comparison, use `graveyard-recursion` as A and `meren-extra-swamp` as B. B replaces **Rise from the Grave** with **one Swamp**. Dispatch the two batches from the same revision with the same game count, goal seat, and starting seed. Enter `52` for both ten-game batches to cover seeds 52–61.
 
 Open **Actions → Compare Commander deck versions → Run workflow**, select **main**, and enter the two simulation run IDs and attempt numbers. Find the Markdown in the comparison artifact or use **Open the archive pull request** in the run summary. For local reports, use the same comparator on the two downloaded JSON files.
 
