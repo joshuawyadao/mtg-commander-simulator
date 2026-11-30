@@ -1,6 +1,6 @@
-# Meren deck recommendation
+# Meren deck retest evidence
 
-**Keep Rise from the Grave in the reference list.** Keep the extra-Swamp list available for testing. The swap lowered the median first cast and won one extra game in each cohort. On the fresh seeds, Meren's first target came later at the median and the logs confirmed far fewer battlefield returns. That tradeoff matters for a recursion deck.
+**Deck decision deferred pending the hosted A/A check.** The initial analysis favored retaining Rise from the Grave in the reference list. The extra Swamp lowered the median first cast and won one extra game in each cohort. On the fresh seeds, Meren's first target came later at the median and the logs confirmed fewer battlefield returns. The repeatability check runs the original list twice on seeds 52–61 to measure how often these results differ between identical inputs.
 
 ## Fresh retest · seeds 52–61
 
