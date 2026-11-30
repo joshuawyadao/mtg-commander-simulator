@@ -1,21 +1,20 @@
 # Plan
 
-Expose a starting seed in manual Commander batches and use it to retest the Meren swap on a fresh set of matched seeds.
+Verify the Commander comparison pipeline with an exact self-comparison in CI and measure Forge repeatability with two independent hosted batches before interpreting the Meren swap.
 
 ## Scope
 
-- In: Starting-seed input and validation, hosted runs of both existing Meren presets on seeds 52–61, the checked comparison archive, and a Markdown recommendation.
-- Out: Decklist edits, new optimization automation, and changes to prior archives.
+- In: A/A regression coverage, a manual hosted verification mode, a seed-by-seed repeatability report, and a hosted trial of the original Meren list on seeds 52–61.
+- Out: Decklist changes, new A/B batches, and a final deck recommendation.
 
 ## Action items
 
-- [x] Add and document the hosted starting-seed input with the existing default and seed range.
-- [x] Test the batch runner's seed boundaries and forwarded starting seed. Validate the workflow before hosted trials.
-- [x] Verify both Meren presets on seeds 52–61 against their raw outcomes, deck hashes, and common settings.
-- [x] Generate the comparison on GitHub Actions and confirm the archived Markdown matches its artifact.
-- [x] Archive a recommendation with the swap, matching samples, gameplay and recursion evidence, tradeoffs, and a human decision point. [Phase 6 evidence](../reports/runs/46505621240/attempt-1/recommendation.md)
-
-GitHub tracks the feature PR's required CI and review.
+- [ ] Add a fixed-report self-comparison to the fast CI tests and cover the hosted report's agreement, exclusions, and identical-deck validation.
+- [ ] Add a manual verification mode that runs two independent Forge batches from one revision and uploads both batches and their paired report.
+- [ ] Document the workflow in the README and defer the interpretation in the prior Meren recommendation until repeatability has been measured.
+- [ ] Run the targeted tests, full `unittest` suite, shell syntax, and workflow validation.
+- [ ] Push the implementation and run both hosted batches using the original Meren deck in seat 3 and seeds 52–61.
+- [ ] Check the hosted report against its inputs and record the observed agreement with the Meren evidence.
 
 ## Open questions
 
