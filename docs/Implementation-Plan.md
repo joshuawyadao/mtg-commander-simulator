@@ -1,20 +1,22 @@
 # Plan
 
-Verify the Commander comparison pipeline with an exact self-comparison in CI and measure Forge repeatability with two independent hosted batches before interpreting the Meren swap.
+Validate the selected USS Farragut list and use the existing Commander workflows to establish its first hosted baseline.
 
 ## Scope
 
-- In: A/A regression coverage, a manual hosted verification mode, a seed-by-seed repeatability report, and a hosted trial of the original Meren list on seeds 52–61.
-- Out: Decklist changes, new A/B batches, and a final deck recommendation.
+- In: The [public USS Farragut list](https://moxfield.com/decks/ip-iEGt58UaxqgzGcgHkxA), legality and Bracket 2 review, a hosted smoke game and ten-game batch, the archived dashboard, two hand-reviewed logs, and the feature PR.
+- Out: Card substitutions, custom strategy metrics, and changes to the benchmark opponents.
 
 ## Action items
 
-- [x] Add a fixed-report self-comparison to the fast CI tests and cover the hosted report's agreement, exclusions, and identical-deck validation.
-- [x] Add a manual verification mode that runs two independent Forge batches from one revision and uploads both batches and their paired report.
-- [x] Document the workflow in the README and defer the interpretation in the prior Meren recommendation until repeatability has been measured.
-- [x] Run the targeted tests, full `unittest` suite, shell syntax, and workflow validation.
-- [x] Push the implementation and run both hosted batches using the original Meren deck in seat 3 and seeds 52–61. [Hosted A/A run](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46507357879)
-- [x] Check the hosted report against its inputs and record the observed agreement with the Meren evidence. [Retest evidence](../reports/runs/46505621240/attempt-1/recommendation.md#hosted-aa-repeatability)
+- [ ] Verify the exported commander and 99 main-deck cards against the converted Forge file and record the snapshot source.
+- [ ] Validate card resolution and Commander legality in pinned Forge. Review Bracket 2 fit against Wizards' current guidance and document any discrepancies.
+- [ ] Add the Farragut preset to the batch runner and Actions selector. Default the goal to seat 3 against the existing ramp, aggro, and control decks. Update the README and project spec.
+- [ ] Extend preset coverage in `tests/test_stage_b.py` and run the unit suite, workflow shell syntax, and diff checks.
+- [ ] Run one hosted smoke game on seed 42. Confirm the expected deck hashes, seat assignments, and terminal result before dispatching the ten-game batch on seeds 42–51.
+- [ ] Verify all ten outcomes against Forge logs, confirm the Git-tracked dashboard matches the uploaded Markdown, and archive it.
+- [ ] Hand-review two batch logs for Farragut's casting, artifact development, and combat or other finishes. Record numbered evidence and any limits on interpreting the logs.
+- [ ] Push the verified branch, open the PR, and complete review and required CI.
 
 ## Open questions
 
