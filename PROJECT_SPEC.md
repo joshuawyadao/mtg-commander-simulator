@@ -354,9 +354,13 @@ Suggest card changes based on collected evidence, with human approval before mod
 
 Manual batches accept a starting seed, with 42 as the default. The first retest compared the two existing Meren lists on seeds 52–61 and considered confirmed battlefield returns alongside cast timing and wins. The A/A check repeats the original list on those seeds to measure Forge's repeatability before deciding on the swap. [Paired dashboard](reports/runs/46505621240/attempt-1/summary.md) · [Retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
 
+### Phase 7 — First real-deck pilot
+
+Use the public USS Farragut list as the first real-deck pilot. Validate the imported snapshot in Forge, run it in seat 3 against the existing benchmark pod, and review raw logs for commander casting, artifact development, and game finishes. [Moxfield source](https://moxfield.com/decks/ip-iEGt58UaxqgzGcgHkxA)
+
 ## 12. Initial Target Deck
 
-The eventual first real-world project is:
+The project originally identified this deck as its first real-world target.
 
 **King of the Oathbreakers — Version 1.1**
 
