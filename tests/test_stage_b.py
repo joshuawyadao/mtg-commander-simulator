@@ -41,6 +41,7 @@ class BatchTests(unittest.TestCase):
             "graveyard-recursion": ("decks/phase-2/graveyard-recursion.dck", 3),
             "spellslinger": ("decks/phase-2/spellslinger.dck", 3),
             "meren-extra-swamp": ("decks/phase-4/meren-extra-swamp.dck", 3),
+            "uss-farragut": ("decks/phase-7/uss-farragut.dck", 3),
         }
         for lineup, (candidate, goal_seat) in candidates.items():
             with self.subTest(lineup=lineup), patch("scripts.stage_b.run_batch", return_value=0) as run:

@@ -1,7 +1,7 @@
 # MTG Commander Simulation Framework
 ## Project Specification — v0.1
 
-**Status:** Phase 5 Meren strategy dashboard verified on GitHub-hosted Ubuntu\
+**Status:** Phase 7 USS Farragut pilot verified on GitHub-hosted Ubuntu\
 **Target environment:** Public GitHub repository + GitHub Actions  
 **Primary technologies:** Java, Forge MTG, Python  
 **Development workflow:** Codex  
@@ -354,9 +354,13 @@ Suggest card changes based on collected evidence, with human approval before mod
 
 Manual batches accept a starting seed, with 42 as the default. The first retest compared the two existing Meren lists on seeds 52–61 and considered confirmed battlefield returns alongside cast timing and wins. The A/A check repeats the original list on those seeds to measure Forge's repeatability before deciding on the swap. [Paired dashboard](reports/runs/46505621240/attempt-1/summary.md) · [Retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
 
+### Phase 7 — First real-deck pilot
+
+Use the public USS Farragut list as the first real-deck pilot. The imported snapshot passed Forge validation, a hosted smoke game, and a ten-game baseline in seat 3 against the existing benchmark pod. Two raw logs show commander casting, artifact development, and combat finishes. [Moxfield source](https://moxfield.com/decks/ip-iEGt58UaxqgzGcgHkxA) · [Hosted pilot and log review](docs/Phase-7-Farragut-Review.md)
+
 ## 12. Initial Target Deck
 
-The eventual first real-world project is:
+The project originally identified this deck as its first real-world target.
 
 **King of the Oathbreakers — Version 1.1**
 
@@ -403,4 +407,4 @@ The generic PoC is complete when a public GitHub repository contains a reproduci
 
 ---
 
-**Project status:** Meren strategy dashboard verified. See the [hand review and hosted archive evidence](docs/Phase-5-Meren-Review.md).
+**Project status:** First real-deck pilot verified. See the [USS Farragut hand review and hosted archive evidence](docs/Phase-7-Farragut-Review.md).

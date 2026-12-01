@@ -14,6 +14,7 @@ on:
           - graveyard-recursion
           - spellslinger
           - meren-extra-swamp
+          - uss-farragut
       games:
         description: Number of games (1 to 10)
         required: true

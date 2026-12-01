@@ -12,6 +12,7 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 - [Phase 4 Meren comparison verification](docs/Phase-4-Verification.md)
 - [Phase 5 Meren strategy review](docs/Phase-5-Meren-Review.md)
 - [Phase 6 Meren retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
+- [Phase 7 USS Farragut pilot and log review](docs/Phase-7-Farragut-Review.md)
 - [Simulation run reports](reports/runs/README.md)
 
 ## Run a hosted Commander batch
@@ -29,8 +30,9 @@ The lineups use Green Ramp, Red Aggro, and Azorius Control in seats one, two, an
 | `graveyard-recursion` | Golgari Graveyard Recursion, led by Meren of Clan Nel Toth |
 | `spellslinger` | Mono-Blue Spellslinger, led by Talrand, Sky Summoner |
 | `meren-extra-swamp` | Meren A/B version B, with one extra Swamp |
+| `uss-farragut` | Colorless artifacts, led by U.S.S. Farragut, Bold Explorer |
 
-With `auto`, the dashboard highlights the deck in seat three for the three alternate presets. The baseline opens with batch health and deck standings. Pick a seat to show that deck's win rate, record, pros and cons, and game-by-game results first. The takeaways show whether the deck led the lineup in wins and who won most often in its losses. They use completed games that included the goal deck. Expand **Game results and logs** to see who won each game and open its diagnostics.
+With `auto`, the dashboard highlights the deck in seat three for each alternate preset. The baseline opens with batch health and deck standings. Pick a seat to show that deck's win rate, record, pros and cons, and game-by-game results first. The takeaways show whether the deck led the lineup in wins and who won most often in its losses. They use completed games that included the goal deck. Expand **Game results and logs** to see who won each game and open its diagnostics.
 
 **How the deck played** summarizes three metrics for the selected deck from completed games with usable Forge logs. Commander timing uses the game's turn number for the first logged cast. Early land plays count lands the deck played during its own first four turns. The batch median uses games where the deck reached its fourth turn. Combat damage taken counts damage Forge logged as combat damage to that player. Game-level details show the turns observed, games with no recorded cast, and unavailable data.
 
