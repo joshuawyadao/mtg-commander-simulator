@@ -1,21 +1,20 @@
 # Plan
 
-Use four hand-reviewed Meren games to define evidence-backed recursion metrics and publish a verified strategy dashboard.
+Verify the Commander comparison pipeline with an exact self-comparison in CI and measure Forge repeatability with two independent hosted batches before interpreting the Meren swap.
 
 ## Scope
 
-- In: Both Phase 4 versions on seeds 42 and 47, Meren end-step targets and their logged outcomes, a goal-deck dashboard and log references, and hosted verification of the original Meren lineup.
-- Out: Broad AI scoring, changes to decklists, and changes to earlier archives.
+- In: A/A regression coverage, a manual hosted verification mode, a seed-by-seed repeatability report, and a hosted trial of the original Meren list on seeds 52–61.
+- Out: Decklist changes, new A/B batches, and a final deck recommendation.
 
 ## Action items
 
-- [x] Review the four Phase 4 logs and record decisions, outcomes, source lines, and gaps in the available context.
-- [x] Parse Meren's targeted end-step trigger and match it to its logged resolution. Report a return destination only when the log supports it.
-- [x] Add a strategy scorecard and representative examples to the Meren goal-deck dashboard. Preserve per-game evidence in JSON.
-- [x] Test uncertain or interrupted evidence, chronological matching, and the batch/report integration.
-- [x] Document metric definitions and confirm the parser against the hand-reviewed samples.
-- [x] Verify a hosted smoke game, then a ten-game batch and its Markdown archive.
-- [x] Prepare the feature PR with the verified archive. The GitHub PR tracks CI and review.
+- [x] Add a fixed-report self-comparison to the fast CI tests and cover the hosted report's agreement, exclusions, and identical-deck validation.
+- [x] Add a manual verification mode that runs two independent Forge batches from one revision and uploads both batches and their paired report.
+- [x] Document the workflow in the README and defer the interpretation in the prior Meren recommendation until repeatability has been measured.
+- [x] Run the targeted tests, full `unittest` suite, shell syntax, and workflow validation.
+- [x] Push the implementation and run both hosted batches using the original Meren deck in seat 3 and seeds 52–61. [Hosted A/A run](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46507357879)
+- [x] Check the hosted report against its inputs and record the observed agreement with the Meren evidence. [Retest evidence](../reports/runs/46505621240/attempt-1/recommendation.md#hosted-aa-repeatability)
 
 ## Open questions
 

@@ -5,6 +5,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -48,6 +49,22 @@ LOG_SUFFIXES = {
     "stderr": "stderr.log",
     "peak_rss": "peak-rss-kib.txt",
 }
+
+
+def validate_seed_schedule(starting_seed: int | str, games: int) -> int:
+    """Return the first seed when every scheduled game fits signed 64-bit range."""
+    error = "all game seeds must be nonnegative signed 64-bit integers"
+    if isinstance(starting_seed, str):
+        if re.fullmatch(r"[0-9]+", starting_seed) is None:
+            raise ValueError(error)
+        try:
+            starting_seed = int(starting_seed)
+        except ValueError as exc:
+            raise ValueError(error) from exc
+    if (isinstance(starting_seed, bool) or not isinstance(starting_seed, int)
+            or games < 1 or starting_seed < 0 or starting_seed + games - 1 > MAX_SEED):
+        raise ValueError(error)
+    return starting_seed
 
 
 def log_paths(output_dir, log_dir, name):
@@ -204,8 +221,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.games < 1:
         parser.error("--games must be positive")
-    if args.seed < 0 or args.seed + args.games - 1 > MAX_SEED:
-        parser.error("all game seeds must be nonnegative signed 64-bit integers")
+    try:
+        args.seed = validate_seed_schedule(args.seed, args.games)
+    except ValueError as exc:
+        parser.error(str(exc))
     if not 0 < args.game_clock_seconds < args.process_deadline_seconds <= MAX_CLOCK:
         parser.error("deadlines must be positive, with the process deadline above the game clock")
     if args.lineup is not None:

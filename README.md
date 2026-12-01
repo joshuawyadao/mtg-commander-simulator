@@ -11,16 +11,17 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 - [Phase 3 telemetry verification](docs/Phase-3-Verification.md)
 - [Phase 4 Meren comparison verification](docs/Phase-4-Verification.md)
 - [Phase 5 Meren strategy review](docs/Phase-5-Meren-Review.md)
+- [Phase 6 Meren retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
 - [Simulation run reports](reports/runs/README.md)
 
 ## Run a hosted Commander batch
 
-1. Open **Actions → Commander batch simulation → Run workflow** in GitHub. Select **main**, choose a lineup, and enter a whole number from **1 to 10**. The defaults are `baseline` and 10 games. For **Goal deck seat**, choose `auto` or select a seat from **1 to 4**.
+1. Open **Actions → Commander batch simulation → Run workflow** in GitHub. Select **main**, choose a lineup, and enter a whole number from **1 to 10**. The defaults are `baseline` and 10 games. For **Goal deck seat**, choose `auto` or select a seat from **1 to 4**. Enter a nonnegative whole number for the starting seed or leave it at **42**. Each game increments the seed by one. The last seed must fit in a signed 64-bit integer (up to `9223372036854775807`).
 2. Open the run and download its `commander-batch-<run-id>-attempt-<attempt>` artifact. Start with `batch/summary.md`. The artifact also contains the CSV, JSON, and raw logs.
 3. Follow **Open the archive pull request** in the Actions run summary. Open the PR, review the report, and wait for **CI Verify** before merging. The merged copy lives at `reports/runs/<run-id>/attempt-<attempt>/summary.md` on `main`.
 4. Use **Re-run all jobs** to repeat a batch. Download any artifact you want to keep before rerunning. The rerun uploads a new artifact and prepares its own summary branch.
 
-The lineups use Green Ramp, Red Aggro, and Azorius Control in seats one, two, and four. Games start with seed 42.
+The lineups use Green Ramp, Red Aggro, and Azorius Control in seats one, two, and four.
 
 | Lineup | Seat three |
 | --- | --- |
@@ -39,7 +40,7 @@ For a failure, check the artifact's `run.txt` for rejected inputs, `forge-setup.
 
 ## Compare two deck versions
 
-For the Meren comparison, use `graveyard-recursion` as A and `meren-extra-swamp` as B. B replaces **Rise from the Grave** with **one Swamp**. Dispatch the two batches from the same revision with the same game count and goal seat. A ten-game batch uses seeds 42–51.
+For the Meren comparison, use `graveyard-recursion` as A and `meren-extra-swamp` as B. B replaces **Rise from the Grave** with **one Swamp**. Dispatch the two batches from the same revision with the same game count, goal seat, and starting seed. Enter `52` for both ten-game batches to cover seeds 52–61.
 
 Open **Actions → Compare Commander deck versions → Run workflow**, select **main**, and enter the two simulation run IDs and attempt numbers. Find the Markdown in the comparison artifact or use **Open the archive pull request** in the run summary. For local reports, use the same comparator on the two downloaded JSON files.
 
@@ -52,9 +53,17 @@ python3 -B -m scripts.compare_reports \
 
 The comparison checks seat, opponent deck hashes, AI profiles, run settings, and seeds. Each metric shows the number of eligible matched pairs. First-cast timing requires an observed cast in both games, and early land plays require four own turns in both games. Missing, failed, and timed-out attempts are visible in the seed table. Use ten-game comparisons to identify patterns to retest.
 
+## Verify repeatability with an A/A test
+
+1. In **Actions → Commander verification → Run workflow**, select `repeatability` under **Hosted check to run**. Two independent Ubuntu jobs each run the original Meren lineup in seat 3 on seeds 52–61 from one source revision.
+2. Open the run summary or download the `forge-aa-<run-id>-attempt-<attempt>-report` artifact. The report shows pod winner agreement, goal-deck telemetry agreement, and the outcomes for each seed. The `-a` and `-b` artifacts contain each batch's JSON, CSV, and raw Forge logs.
+3. Use **Re-run all jobs** for a fresh pair. The report excludes unavailable observations from the relevant agreement counts and shows failures and timeouts by seed. Differences between completed games measure repeatability.
+
+Run this check before using the Meren comparison to make a deck decision, and repeat it when updating Forge, Java, or the game launcher. The fast **CI Verify** suite also compares a fixed report with itself to check zero differences and preserve missing metrics.
+
 ## Run the Stage A smoke test
 
-1. On GitHub, open **Actions**, select **Stage A Commander smoke test**, then choose **Run workflow**. GitHub makes manual dispatch available after the workflow reaches the default branch.
+1. In **Actions → Commander verification → Run workflow**, select `smoke` under **Hosted check to run**.
 2. Open the run and download its `stage-a-evidence-<run-id>-attempt-<attempt>` artifact. Start with `evidence.json` for the four decks, seed, winner or failure reason, timing, and peak memory. The artifact also includes the Java version, setup diagnostics, and separate stdout and stderr logs for fixture validation and gameplay.
 
 On failure, check `forge-setup.log` for download, checksum, or extraction errors. Check `fixture-validation.stderr.log` for unresolved cards or deck legality issues, and `simulation.stderr.log` and `simulation.stdout.log` for engine errors and timeouts. A draw is recorded and the smoke check requires a winner to pass.

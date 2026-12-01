@@ -352,6 +352,8 @@ Start with Meren's targeted end-step recursion. Record the turn, target, matchin
 ### Phase 6 — Optional Optimization
 Suggest card changes based on collected evidence, with human approval before modifying decklists.
 
+Manual batches accept a starting seed, with 42 as the default. The first retest compared the two existing Meren lists on seeds 52–61 and considered confirmed battlefield returns alongside cast timing and wins. The A/A check repeats the original list on those seeds to measure Forge's repeatability before deciding on the swap. [Paired dashboard](reports/runs/46505621240/attempt-1/summary.md) · [Retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
+
 ## 12. Initial Target Deck
 
 The eventual first real-world project is:

@@ -35,6 +35,36 @@ def game(payload, number, status="won", winner="Meren A", seen=None, reason=None
 
 
 class ComparisonDataTests(unittest.TestCase):
+    def test_identical_report_has_zero_deltas_and_keeps_missing_metrics_missing(self):
+        a = result()
+        a["games"] = [
+            game(a, 1, seen=telemetry(3, 4, 4, 0)),
+            game(a, 2, seen=telemetry(None, 0, 4, 8)),
+            game(a, 3, status="draw", seen=None),
+            game(a, 4, status="timeout"),
+        ]
+        comparison = build_comparison(a, deepcopy(a))
+
+        self.assertEqual(comparison["paired_completed"], 3)
+        self.assertEqual([pair["a"]["outcome"] for pair in comparison["pairs"]],
+                         [pair["b"]["outcome"] for pair in comparison["pairs"]])
+        self.assertEqual([metric["n"] for metric in comparison["metrics"]], [3, 2, 1, 2, 2])
+        for metric in comparison["metrics"]:
+            with self.subTest(metric=metric["label"]):
+                self.assertEqual(metric["a"], metric["b"])
+                self.assertEqual(metric["b"] - metric["a"], 0)
+        self.assertEqual(comparison["metrics"][4]["a"], 4)
+
+        unobserved = result()
+        unobserved["games"] = [game(unobserved, 1, seen=telemetry(None, 0, 2, 0))]
+        comparison = build_comparison(unobserved, deepcopy(unobserved))
+        self.assertEqual(comparison["metrics"][2]["n"], 0)
+        self.assertIsNone(comparison["metrics"][2]["a"])
+        self.assertIsNone(comparison["metrics"][2]["b"])
+        self.assertEqual(comparison["metrics"][3]["n"], 0)
+        self.assertIsNone(comparison["metrics"][3]["a"])
+        self.assertIsNone(comparison["metrics"][3]["b"])
+
     def test_metrics_share_matched_denominators_and_keep_zero_values(self):
         a = result()
         b = deepcopy(a)
