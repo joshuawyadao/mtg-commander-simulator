@@ -13,6 +13,7 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 - [Phase 5 Meren strategy review](docs/Phase-5-Meren-Review.md)
 - [Phase 6 Meren retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
 - [Phase 7 USS Farragut pilot and log review](docs/Phase-7-Farragut-Review.md)
+- [Phase 8 USS Farragut repeatability and Azorius loss review](reports/runs/46783543541/attempt-1/review.md)
 - [Simulation run reports](reports/runs/README.md)
 
 ## Run a hosted Commander batch

@@ -1,7 +1,7 @@
 # MTG Commander Simulation Framework
 ## Project Specification — v0.1
 
-**Status:** Phase 7 USS Farragut pilot verified on GitHub-hosted Ubuntu\
+**Status:** Phase 8 USS Farragut repeatability checked on GitHub-hosted Ubuntu\
 **Target environment:** Public GitHub repository + GitHub Actions  
 **Primary technologies:** Java, Forge MTG, Python  
 **Development workflow:** Codex  
@@ -358,6 +358,10 @@ Manual batches accept a starting seed, with 42 as the default. The first retest 
 
 Use the public USS Farragut list as the first real-deck pilot. The imported snapshot passed Forge validation, a hosted smoke game, and a ten-game baseline in seat 3 against the existing benchmark pod. Two raw logs show commander casting, artifact development, and combat finishes. [Moxfield source](https://moxfield.com/decks/ip-iEGt58UaxqgzGcgHkxA) · [Hosted pilot and log review](docs/Phase-7-Farragut-Review.md)
 
+### Phase 8 — Reusable repeatability check
+
+Choose a preset and starting seed for two independent ten-game batches. Farragut matched on all ten winners and all eligible dashboard metrics on seeds 52–61. The Azorius loss review identifies artifact recovery as a focused hypothesis for a later swap test. [Archived dashboard](reports/runs/46783543541/attempt-1/summary.md) · [Loss review](reports/runs/46783543541/attempt-1/review.md)
+
 ## 12. Initial Target Deck
 
 The project originally identified this deck as its first real-world target.
@@ -407,4 +411,4 @@ The generic PoC is complete when a public GitHub repository contains a reproduci
 
 ---
 
-**Project status:** First real-deck pilot verified. See the [USS Farragut hand review and hosted archive evidence](docs/Phase-7-Farragut-Review.md).
+**Project status:** Farragut repeatability measured. See the [hosted agreement report and Azorius loss review](reports/runs/46783543541/attempt-1/review.md).
