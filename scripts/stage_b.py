@@ -24,6 +24,7 @@ RECURSION_DECK = Path("decks/phase-2/graveyard-recursion.dck")
 RECURSION_EXTRA_SWAMP_DECK = Path("decks/phase-4/meren-extra-swamp.dck")
 SPELLSLINGER_DECK = Path("decks/phase-2/spellslinger.dck")
 FARRAGUT_DECK = Path("decks/phase-7/uss-farragut.dck")
+FARRAGUT_SCRAP_TRAWLER_DECK = Path("decks/phase-9/uss-farragut-scrap-trawler.dck")
 LINEUPS = {
     "baseline": BASELINE_DECKS,
     # Each alternate replaces midrange in seat three.
@@ -31,12 +32,14 @@ LINEUPS = {
     "meren-extra-swamp": (*BASELINE_DECKS[:2], RECURSION_EXTRA_SWAMP_DECK, BASELINE_DECKS[3]),
     "spellslinger": (*BASELINE_DECKS[:2], SPELLSLINGER_DECK, BASELINE_DECKS[3]),
     "uss-farragut": (*BASELINE_DECKS[:2], FARRAGUT_DECK, BASELINE_DECKS[3]),
+    "uss-farragut-scrap-trawler": (*BASELINE_DECKS[:2], FARRAGUT_SCRAP_TRAWLER_DECK, BASELINE_DECKS[3]),
 }
 GOAL_SEAT_BY_LINEUP = {
     "graveyard-recursion": 3,
     "meren-extra-swamp": 3,
     "spellslinger": 3,
     "uss-farragut": 3,
+    "uss-farragut-scrap-trawler": 3,
 }
 FIXTURE_ARCHETYPES = {
     forge.ROOT / "decks/stage-a/ramp.dck": "Ramp",
@@ -47,6 +50,7 @@ FIXTURE_ARCHETYPES = {
     forge.ROOT / RECURSION_EXTRA_SWAMP_DECK: "Graveyard recursion",
     forge.ROOT / SPELLSLINGER_DECK: "Spellslinger",
     forge.ROOT / FARRAGUT_DECK: "Colorless artifacts",
+    forge.ROOT / FARRAGUT_SCRAP_TRAWLER_DECK: "Colorless artifacts",
 }
 LOG_SUFFIXES = {
     "stdout": "stdout.log",

@@ -14,6 +14,7 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 - [Phase 6 Meren retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
 - [Phase 7 USS Farragut pilot and log review](docs/Phase-7-Farragut-Review.md)
 - [Phase 8 USS Farragut repeatability and Azorius loss review](reports/runs/46783543541/attempt-1/review.md)
+- [Phase 9 USS Farragut Scrap Trawler trial](reports/runs/46982991824/attempt-1/recommendation.md)
 - [Simulation run reports](reports/runs/README.md)
 
 ## Run a hosted Commander batch
@@ -32,6 +33,7 @@ The lineups use Green Ramp, Red Aggro, and Azorius Control in seats one, two, an
 | `spellslinger` | Mono-Blue Spellslinger, led by Talrand, Sky Summoner |
 | `meren-extra-swamp` | Meren A/B version B, with one extra Swamp |
 | `uss-farragut` | Colorless artifacts, led by U.S.S. Farragut, Bold Explorer |
+| `uss-farragut-scrap-trawler` | USS Farragut A/B version B, with Scrap Trawler in place of Erratic Portal |
 
 With `auto`, the dashboard highlights the deck in seat three for each alternate preset. The baseline opens with batch health and deck standings. Pick a seat to show that deck's win rate, record, pros and cons, and game-by-game results first. The takeaways show whether the deck led the lineup in wins and who won most often in its losses. They use completed games that included the goal deck. Expand **Game results and logs** to see who won each game and open its diagnostics.
 
@@ -43,7 +45,12 @@ For a failure, check the artifact's `run.txt` for rejected inputs, `forge-setup.
 
 ## Compare two deck versions
 
-For the Meren comparison, use `graveyard-recursion` as A and `meren-extra-swamp` as B. B replaces **Rise from the Grave** with **one Swamp**. Dispatch the two batches from the same revision with the same game count, goal seat, and starting seed. Enter `52` for both ten-game batches to cover seeds 52–61.
+Dispatch both batches from the same revision with the same game count, goal seat, and starting seed. Enter `52` for both ten-game batches to cover seeds 52–61.
+
+| Deck | Version A | Version B | Swap in B |
+| --- | --- | --- | --- |
+| Meren | `graveyard-recursion` | `meren-extra-swamp` | Rise from the Grave → Swamp |
+| USS Farragut | `uss-farragut` | `uss-farragut-scrap-trawler` | Erratic Portal → Scrap Trawler |
 
 Open **Actions → Compare Commander deck versions → Run workflow**, select **main**, and enter the two simulation run IDs and attempt numbers. Find the Markdown in the comparison artifact or use **Open the archive pull request** in the run summary. For local reports, use the same comparator on the two downloaded JSON files.
 

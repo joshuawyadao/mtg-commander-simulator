@@ -20,6 +20,7 @@ on:
           - meren-extra-swamp
           - spellslinger
           - uss-farragut
+          - uss-farragut-scrap-trawler
       starting_seed:
         description: First seed for each ten-game repeatability batch
         type: string

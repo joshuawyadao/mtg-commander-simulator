@@ -1,7 +1,7 @@
 # MTG Commander Simulation Framework
 ## Project Specification — v0.1
 
-**Status:** Phase 8 USS Farragut repeatability checked on GitHub-hosted Ubuntu\
+**Status:** Phase 9 USS Farragut recovery trial verified on GitHub-hosted Ubuntu\
 **Target environment:** Public GitHub repository + GitHub Actions  
 **Primary technologies:** Java, Forge MTG, Python  
 **Development workflow:** Codex  
@@ -362,6 +362,10 @@ Use the public USS Farragut list as the first real-deck pilot. The imported snap
 
 Choose a preset and starting seed for two independent ten-game batches. Farragut matched on all ten winners and all eligible dashboard metrics on seeds 52–61. The Azorius loss review identifies artifact recovery as a focused hypothesis for a later swap test. [Archived dashboard](reports/runs/46783543541/attempt-1/summary.md) · [Loss review](reports/runs/46783543541/attempt-1/review.md)
 
+### Phase 9 — Farragut recovery trial
+
+Compare Erratic Portal with Scrap Trawler on seeds 52–61. Both lists went 5–5. Log review found three artifacts returned and replayed in one game after the two-turn wipe window. The original list remains the reference. [Paired dashboard](reports/runs/46982991824/attempt-1/summary.md) · [Recommendation](reports/runs/46982991824/attempt-1/recommendation.md)
+
 ## 12. Initial Target Deck
 
 The project originally identified this deck as its first real-world target.
@@ -411,4 +415,4 @@ The generic PoC is complete when a public GitHub repository contains a reproduci
 
 ---
 
-**Project status:** Farragut repeatability measured. See the [hosted agreement report and Azorius loss review](reports/runs/46783543541/attempt-1/review.md).
+**Project status:** Farragut's recovery trial is archived. See the [Phase 9 recommendation](reports/runs/46982991824/attempt-1/recommendation.md).
