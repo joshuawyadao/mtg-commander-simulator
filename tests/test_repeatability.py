@@ -94,6 +94,24 @@ class RepeatabilityTests(unittest.TestCase):
             self.assertEqual(main(["--batch-a", str(source_a), "--batch-b", str(source_a),
                                    "--output", str(output)]), 1)
 
+    def test_farragut_report_shows_generic_telemetry_and_opponent_versions(self):
+        a = result()
+        a["decks"][2].update(name="USS Farragut", commander="U.S.S. Farragut, Bold Explorer")
+        b = deepcopy(a)
+        a["games"] = [game(a, 1, winner="USS Farragut", seen=telemetry(21, 4, 4, 19))]
+        b["games"] = [game(b, 1, winner="Control", seen=telemetry(20, 4, 4, 59))]
+
+        report = render_repeatability(build_repeatability(a, b))
+
+        self.assertIn("**USS Farragut** · U.S.S. Farragut, Bold Explorer · seat 3", report)
+        self.assertIn("| pod winner or draw | 0 | 1 |", report)
+        self.assertIn("| first commander cast turn | 0 | 1 |", report)
+        self.assertIn("| 42 | win · USS Farragut | loss · Control | different | 21 / 20 | "
+                      "4 / 4 own turns; 4 / 4 own turns | 19 / 59 |", report)
+        self.assertIn(f"| 4 | Control | `{'4' * 64}` |", report)
+        self.assertNotIn("Meren", report)
+        self.assertNotIn("Confirmed returns", report)
+
 
 if __name__ == "__main__":
     unittest.main()
