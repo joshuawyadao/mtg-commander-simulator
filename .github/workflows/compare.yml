@@ -30,7 +30,7 @@ defaults:
     shell: bash
 
 env:
-  ARCHIVE_BRANCH: ${{ github.event.repository.default_branch }}
+  ARCHIVE_BRANCH: codex/phase-9-farragut-scrap-trawler
 
 jobs:
   compare:
@@ -56,7 +56,7 @@ jobs:
           B_RUN: ${{ inputs.version_b_run }}
           B_ATTEMPT: ${{ inputs.version_b_attempt }}
         run: |
-          if [[ "$GITHUB_REF" != "refs/heads/$ARCHIVE_BRANCH" ]]; then
+          if [[ "$GITHUB_REF" != "refs/heads/codex/phase-9-farragut-rehearsal" ]]; then
             printf 'Select the %s branch to build and archive a comparison.\n' "$ARCHIVE_BRANCH" >&2
             exit 2
           fi
@@ -106,7 +106,7 @@ jobs:
   archive:
     name: Prepare comparison archive pull request
     needs: compare
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == 'refs/heads/codex/phase-9-farragut-rehearsal'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
