@@ -106,11 +106,14 @@ def _result(side):
 def render_repeatability(result):
     comparison = result["comparison"]
     runs = comparison["runs"]
-    deck = comparison["decks"]["a"][comparison["goal_seat"]]
+    decks = comparison["decks"]["a"]
+    goal_seat = comparison["goal_seat"]
+    deck = decks[goal_seat]
+    include_meren = deck["commander"] == MEREN
     rows = result["rows"]
     lines = [
         "# Commander A/A repeatability", "",
-        f"**{_md(deck['name'])}** · {_md(deck['commander'])} · seat {comparison['goal_seat']}", "",
+        f"**{_md(deck['name'])}** · {_md(deck['commander'])} · seat {goal_seat}", "",
         f"**{comparison['paired_completed']} of {len(rows)} scheduled seeds completed in both runs.**",
         f"Goal deck wins in those pairs: "
         f"A {sum(row['a']['outcome'] == 'win' for row in rows if row['completed'])} / "
@@ -123,16 +126,20 @@ def render_repeatability(result):
     ]
     for name, metric in result["metrics"].items():
         lines.append(f"| {name} | {_value(metric['agree'])} | {metric['eligible']} |")
-    lines.extend([
-        "", "A pair is eligible for pod outcome agreement when both games finish. "
+    eligibility = (
+        "A pair is eligible for pod outcome agreement when both games finish. "
         "Telemetry comparisons require usable records in both games. "
         "Cast timing requires a cast in both games, and early lands require four own turns in both. "
-        "Meren target timing requires an observed target in both games. "
-        "A measured zero remains eligible. Missing, failed, and timed-out games remain visible below.",
+    )
+    columns = ["Seed", "Run A", "Run B", "Pod outcome", "First cast A / B", "Early lands A / B", "Damage A / B"]
+    if include_meren:
+        eligibility += "Meren target timing requires an observed target in both games. "
+        columns.extend(["Meren target A / B", "Confirmed returns A / B"])
+    lines.extend([
+        "", eligibility + "A measured zero remains eligible. Missing, failed, and timed-out games remain visible below.",
         "", "## Each scheduled seed", "",
-        "| Seed | Run A | Run B | Pod outcome | First cast A / B | Early lands A / B | "
-        "Damage A / B | Meren target A / B | Confirmed returns A / B |",
-        "| ---: | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| " + " | ".join(columns) + " |",
+        "| ---: " + "| --- " * (len(columns) - 1) + "|",
     ])
     for row in rows:
         a, b = row["a"], row["b"]
@@ -153,16 +160,17 @@ def render_repeatability(result):
         early_lands = f"{lands_a}; {lands_b}"
         damage = pair(left.get("combat_damage_taken") if left else None,
                       right.get("combat_damage_taken") if right else None)
-        target_a = ("Unavailable" if recursion_a is None else "No target" if
-                    recursion_a["first_target_turn"] is None else str(recursion_a["first_target_turn"]))
-        target_b = ("Unavailable" if recursion_b is None else "No target" if
-                    recursion_b["first_target_turn"] is None else str(recursion_b["first_target_turn"]))
-        target = f"{target_a} / {target_b}"
-        returns = pair(recursion_a["confirmed_returns"] if recursion_a else None,
-                       recursion_b["confirmed_returns"] if recursion_b else None)
         pod = "agree" if row["winner_agrees"] else "different" if row["completed"] else "excluded"
-        lines.append(f"| {row['seed']} | {_result(a)} | {_result(b)} | {pod} | {first_cast} | "
-                     f"{early_lands} | {damage} | {target} | {returns} |")
+        cells = [str(row["seed"]), _result(a), _result(b), pod, first_cast, early_lands, damage]
+        if include_meren:
+            target_a = ("Unavailable" if recursion_a is None else "No target" if
+                        recursion_a["first_target_turn"] is None else str(recursion_a["first_target_turn"]))
+            target_b = ("Unavailable" if recursion_b is None else "No target" if
+                        recursion_b["first_target_turn"] is None else str(recursion_b["first_target_turn"]))
+            returns = pair(recursion_a["confirmed_returns"] if recursion_a else None,
+                           recursion_b["confirmed_returns"] if recursion_b else None)
+            cells.extend([f"{target_a} / {target_b}", returns])
+        lines.append("| " + " | ".join(cells) + " |")
     lines.extend([
         "", "## Run identity", "",
         f"- Run A: {_source(runs['a'])}, attempt {_md(runs['a'].get('run_attempt'))}",
@@ -174,9 +182,13 @@ def render_repeatability(result):
         f"- Forge: {_md(runs['a']['forge_version'])}; Java: {_md(runs['a']['java_version'])}",
         f"- AI profile: {_md(deck['ai_profile'])}; seed range: {rows[0]['seed']}–{rows[-1]['seed']}",
         f"- Game clock: {runs['a']['game_clock_seconds']} s; "
-        f"process deadline: {runs['a']['process_deadline_seconds']} s", "",
+        f"process deadline: {runs['a']['process_deadline_seconds']} s",
+        "", "| Opponent seat | Deck | SHA-256 |", "| ---: | --- | --- |",
     ])
-    return "\n".join(lines)
+    for seat, opponent in sorted(decks.items()):
+        if seat != goal_seat:
+            lines.append(f"| {seat} | {_md(opponent['name'])} | `{_md(opponent['sha256'])}` |")
+    return "\n".join([*lines, ""])
 
 
 def main(argv=None):

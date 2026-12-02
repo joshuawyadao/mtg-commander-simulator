@@ -10,6 +10,20 @@ on:
         options:
           - smoke
           - repeatability
+      lineup:
+        description: Lineup for the A/A repeatability batches
+        type: choice
+        default: graveyard-recursion
+        options:
+          - baseline
+          - graveyard-recursion
+          - meren-extra-swamp
+          - spellslinger
+          - uss-farragut
+      starting_seed:
+        description: First seed for each ten-game repeatability batch
+        type: string
+        default: '52'
   push:
     branches: [main]
   pull_request:
@@ -36,6 +50,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Validate repeatability lineup and seed schedule
+        if: github.event_name == 'workflow_dispatch' && inputs.check == 'repeatability'
+        env:
+          LINEUP: ${{ inputs.lineup }}
+          STARTING_SEED: ${{ inputs.starting_seed }}
+        run: |
+          python3 -B -c '
+          import os
+          import sys
+          from scripts.stage_b import LINEUPS, validate_seed_schedule
+
+          if os.environ["LINEUP"] not in LINEUPS:
+              print("Unknown Commander lineup.", file=sys.stderr)
+              sys.exit(2)
+          try:
+              validate_seed_schedule(os.environ["STARTING_SEED"], 10)
+          except ValueError as error:
+              print(error, file=sys.stderr)
+              sys.exit(2)
+          '
       - name: Check simulation and archive scripts
         run: |
           bash -n scripts/setup_forge.sh
@@ -85,6 +119,9 @@ jobs:
     needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 140
+    env:
+      LINEUP: ${{ inputs.lineup }}
+      STARTING_SEED: ${{ inputs.starting_seed }}
     strategy:
       fail-fast: false
       matrix:
@@ -104,11 +141,11 @@ jobs:
           java -version > "$RUNNER_TEMP/forge-aa/java-version.log" 2>&1
           grep -F "(build $TEMURIN_VERSION)" "$RUNNER_TEMP/forge-aa/java-version.log"
           bash scripts/setup_forge.sh "$RUNNER_TEMP/forge" 2>&1 | tee "$RUNNER_TEMP/forge-aa/forge-setup.log"
-      - name: Play the original Meren lineup on seeds 52–61
+      - name: Play the selected lineup in ten games
         run: |
           python3 -B -m scripts.stage_b \
             --forge-dir "$RUNNER_TEMP/forge" --output-dir "$RUNNER_TEMP/forge-aa/batch" \
-            --lineup graveyard-recursion --goal-seat 3 --games 10 --seed 52
+            --lineup "$LINEUP" --goal-seat 3 --games 10 --seed "$STARTING_SEED"
       - name: Upload the batch reports and raw logs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

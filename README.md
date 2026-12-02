@@ -13,6 +13,7 @@ Stage A passed on GitHub-hosted Ubuntu with Forge 2.0.16 and Temurin 17. Azorius
 - [Phase 5 Meren strategy review](docs/Phase-5-Meren-Review.md)
 - [Phase 6 Meren retest evidence](reports/runs/46505621240/attempt-1/recommendation.md)
 - [Phase 7 USS Farragut pilot and log review](docs/Phase-7-Farragut-Review.md)
+- [Phase 8 USS Farragut repeatability and Azorius loss review](reports/runs/46783543541/attempt-1/review.md)
 - [Simulation run reports](reports/runs/README.md)
 
 ## Run a hosted Commander batch
@@ -57,11 +58,11 @@ The comparison checks seat, opponent deck hashes, AI profiles, run settings, and
 
 ## Verify repeatability with an A/A test
 
-1. In **Actions → Commander verification → Run workflow**, select `repeatability` under **Hosted check to run**. Two independent Ubuntu jobs each run the original Meren lineup in seat 3 on seeds 52–61 from one source revision.
+1. In **Actions → Commander verification → Run workflow**, select `repeatability` under **Hosted check to run**. Choose a lineup and starting seed. The defaults are `graveyard-recursion` and `52`. Two independent Ubuntu jobs each play ten games from the selected seed and highlight seat 3, including when you choose the baseline lineup.
 2. Open the run summary or download the `forge-aa-<run-id>-attempt-<attempt>-report` artifact. The report shows pod winner agreement, goal-deck telemetry agreement, and the outcomes for each seed. The `-a` and `-b` artifacts contain each batch's JSON, CSV, and raw Forge logs.
 3. Use **Re-run all jobs** for a fresh pair. The report excludes unavailable observations from the relevant agreement counts and shows failures and timeouts by seed. Differences between completed games measure repeatability.
 
-Run this check before using the Meren comparison to make a deck decision, and repeat it when updating Forge, Java, or the game launcher. The fast **CI Verify** suite also compares a fixed report with itself to check zero differences and preserve missing metrics.
+Use this check to measure variation before interpreting a card swap or changing Forge, Java, or the game launcher. The fast **CI Verify** suite also compares a fixed report with itself to check zero differences and preserve missing metrics.
 
 ## Run the Stage A smoke test
 
