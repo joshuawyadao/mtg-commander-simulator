@@ -1,20 +1,20 @@
 # Plan
 
-Make the hosted Commander repeatability check reusable and use two independent USS Farragut batches to investigate how it loses to Azorius Control.
+Test whether replacing Erratic Portal with Scrap Trawler helps USS Farragut rebuild after a destructive wipe.
 
 ## Scope
 
-- In: A/A lineup and starting-seed inputs, the hosted Farragut check on seeds 52–61, a Git-tracked repeatability dashboard, and a review of board-wipe recovery in the available Azorius losses.
-- Out: Decklist edits, balance changes, and new gameplay telemetry.
+- In: A one-card Farragut variant, hosted matched-seed batches on 52–61, a conditional 62–71 retest, and an archived comparison and recommendation.
+- Out: Adopting a permanent deck change, changing the benchmark pod, and adding automated wipe telemetry.
 
 ## Action items
 
-- [x] Add lineup and starting-seed inputs to Commander verification with existing Meren defaults and a fixed ten-game batch in each matrix leg.
-- [x] Keep the A/A dashboard focused on available telemetry for the selected commander. Test non-Meren and existing Meren reports.
-- [x] Document dispatch defaults and run targeted tests, the full Python suite, workflow checks, and diff validation.
-- [x] Verify both ten-game Farragut batches on seeds 52–61 against the original logs and deck hashes. [Hosted run](https://github.com/joshuawyadao/mtg-commander-simulator/actions/runs/46783543541)
-- [x] Archive the hosted A/A Markdown and verify the committed copy against the artifact. [Dashboard](../reports/runs/46783543541/attempt-1/summary.md)
-- [x] Review the Azorius losses and record a recovery-focused candidate for a later A/B test. [Log review](../reports/runs/46783543541/attempt-1/review.md)
+- [x] Add and test the exact one-card variant with the original Farragut fixture as A.
+- [x] Document the comparison preset and verify the CLI, workflow choices, and local unit suite.
+- [x] Complete both ten-game batches on seeds 52–61 and reconcile the results with the source artifacts.
+- [x] Review qualifying wipes, recovery plays, and the paired post-wipe damage windows.
+- [x] Evaluate the 62–71 retest condition. The initial logs did not show improved recovery attributable to B, so no additional games were dispatched.
+- [x] Archive the verified dashboard and evidence-backed recommendation. [Phase 9 evidence](../reports/runs/46982991824/attempt-1/recommendation.md)
 
 GitHub tracks the feature PR's required CI and review.
 
